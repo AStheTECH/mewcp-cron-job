@@ -1,8 +1,13 @@
 """History group schemas: get_job_history, get_job_history_item."""
 
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Annotated
+
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
 
 from ._base import ToolResult
+
+# The history list sends false (not the documented null) for headers and body; report it as null.
+SavedText = Annotated[str | None, BeforeValidator(lambda v: None if v is False else v)]
 
 
 class HistoryItemStats(BaseModel):
@@ -42,9 +47,9 @@ class HistoryItem(BaseModel):
     statusText: str | None = None
     httpStatus: int | None = None      # HTTP status returned by the host, if any
     # Raw response headers/body: always null in get_job_history; in
-    # get_job_history_item only populated when the job has saveResponses enabled.
-    headers: str | None = None
-    body: str | None = None
+    # get_job_history_item an empty string unless the job has saveResponses enabled.
+    headers: SavedText = None
+    body: SavedText = None
     sslCertExpiry: int | None = None   # Unix seconds; HTTPS only
     stats: HistoryItemStats | None = None
 

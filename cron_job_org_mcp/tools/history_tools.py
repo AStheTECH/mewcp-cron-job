@@ -63,7 +63,7 @@ def register_history_tools(mcp: FastMCP) -> None:
         name="get_job_history_item",
         description=(
             "Gets one execution of a cron job, with the same fields as get_job_history plus "
-            "the raw response headers and body. Headers and body are null unless the job has "
+            "the raw response headers and body. Headers and body are empty unless the job has "
             "saveResponses enabled, and can be large."
         ),
         annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,

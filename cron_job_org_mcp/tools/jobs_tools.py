@@ -30,6 +30,10 @@ logger = logging.getLogger("cron-job-org-mcp.tools.jobs")
 _TIMEOUT = (CONNECT_TIMEOUT, READ_TIMEOUT)
 _MASK = "***"
 _REQUEST_METHODS = range(0, 9)  # RequestMethod enum: 0 GET ... 8 PATCH
+# The provider's documented defaults. create_job sends them in full because the API answers
+# HTTP 500 when the schedule is missing or incomplete.
+_SCHEDULE_DEFAULTS = {"timezone": "UTC", "expiresAt": 0, "hours": [], "mdays": [],
+                      "minutes": [], "months": [], "wdays": []}
 
 # ---------------------------------------------------------------------------
 # Shared parameter descriptions (create_job and update_job send the same job fields)
@@ -218,7 +222,8 @@ def register_jobs_tools(mcp: FastMCP) -> None:
             description="Folder to put the job in (folder ID from list_folders); 0 = root folder. "
                         "Omit for the default, 0."),
         schedule: dict | None = Field(
-            default=None, description=_SCHEDULE_DESC + " Omit for the default, {}."),
+            default=None, description=_SCHEDULE_DESC + " Use [-1] for each list that should not "
+                                       "limit the run times. Omit to create the job without run times."),
         request_method: int | None = Field(
             default=None, description=_REQUEST_METHOD_DESC + " Omit for the default, 0 (GET)."),
         auth: dict | None = Field(
@@ -238,6 +243,7 @@ def register_jobs_tools(mcp: FastMCP) -> None:
         if problem:
             return _err(JobCreateResult, tlog, "VALIDATION_ERROR", problem, 400)
 
+        schedule = {**_SCHEDULE_DEFAULTS, **(schedule or {})}
         job = _job_fields(url.strip(), enabled, title, save_responses, request_timeout,
                           redirect_success, folder_id, schedule, request_method, auth,
                           notification, extended_data)
@@ -294,9 +300,8 @@ def register_jobs_tools(mcp: FastMCP) -> None:
                         "Omit to keep the current folder."),
         schedule: dict | None = Field(
             default=None,
-            description=_SCHEDULE_DESC + " Omit to keep the current schedule. Whether a partial "
-                        "schedule replaces or merges with the stored one is not documented, so "
-                        "send every sub-key."),
+            description=_SCHEDULE_DESC + " Omit to keep the current schedule. Sub-keys you omit "
+                        "stay unchanged; a list you send replaces the stored list."),
         request_method: int | None = Field(
             default=None, description=_REQUEST_METHOD_DESC + " Omit to keep the current method."),
         auth: dict | None = Field(

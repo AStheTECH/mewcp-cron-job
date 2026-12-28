@@ -458,7 +458,7 @@
                 "name": "schedule",
                 "type": "dict",
                 "required": false,
-                "description": "JobSchedule dict, sent as `job.schedule`. Sub-keys: timezone (str, PHP time zone name e.g. 'Europe/Berlin', default 'UTC'); expiresAt (int, YYYYMMDDhhmmss in the job's time zone, 0 = never expires, default 0); hours (list[int], 0-23, [-1] = every hour, default []); mdays (list[int], 1-31, [-1] = every day of the month, default []); minutes (list[int], 0-59, [-1] = every minute, default []); months (list[int], 1-12, [-1] = every month, default []); wdays (list[int], 0 = Sunday ... 6 = Saturday, [-1] = every day of the week, default []). Default {}."
+                "description": "JobSchedule dict, sent as `job.schedule`. Sub-keys: timezone (str, PHP time zone name e.g. 'Europe/Berlin', default 'UTC'); expiresAt (int, YYYYMMDDhhmmss in the job's time zone, 0 = never expires, default 0); hours (list[int], 0-23, [-1] = every hour, default []); mdays (list[int], 1-31, [-1] = every day of the month, default []); minutes (list[int], 0-59, [-1] = every minute, default []); months (list[int], 1-12, [-1] = every month, default []); wdays (list[int], 0 = Sunday ... 6 = Saturday, [-1] = every day of the week, default []). Omitted sub-keys are sent as their defaults."
               },
               {
                 "name": "request_method",

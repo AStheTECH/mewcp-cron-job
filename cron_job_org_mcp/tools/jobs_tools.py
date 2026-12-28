@@ -35,7 +35,7 @@ _REQUEST_METHODS = range(0, 9)  # RequestMethod enum: 0 GET ... 8 PATCH
 # Shared parameter descriptions (create_job and update_job send the same job fields)
 # ---------------------------------------------------------------------------
 
-_JOB_ID_DESC = "Job identifier, a positive integer (from list_jobs)."
+_JOB_ID_DESC = "Required. Job identifier (API path param `jobId`), a positive integer from list_jobs."
 
 _SCHEDULE_DESC = (
     "Job schedule as an object. Sub-keys: timezone (str, PHP time zone name such as "
@@ -56,7 +56,7 @@ _REQUEST_METHOD_DESC = (
 _AUTH_DESC = (
     "HTTP basic auth for the request the job makes, as an object. Sub-keys: enable (bool, "
     "default false); user (str, default ''); password (str, default ''). get_job returns a "
-    "stored password masked as '***'; never send '***' back as the password (it is rejected)."
+    "stored password masked as '***'; a password of '***' is rejected, so send the real password or omit auth."
 )
 
 _NOTIFICATION_DESC = (
@@ -258,7 +258,7 @@ def register_jobs_tools(mcp: FastMCP) -> None:
     @mcp.tool(
         name="update_job",
         description=(
-            "Updates one cron job, changing only the fields you provide (others keep their "
+            "Updates one cron job (get job_id from list_jobs), changing only the fields you provide (others keep their "
             "current value), and returns the job before and after the change, with a non-empty "
             "basic auth password masked as \"***\". NOTE: this overwrites the current field "
             "values — the original state is not stored after the call; the before/after pair is "

@@ -28,7 +28,7 @@ logger = logging.getLogger("cron-job-org-mcp.tools.folders")
 _TITLE_MAX = 128
 
 _FOLDER_ID_DESC = (
-    "Folder identifier (API path param `folderId`), a positive integer from list_folders. "
+    "Required. Folder identifier (API path param `folderId`), a positive integer from list_folders. "
     "Folder 0 is the root folder and cannot be used here."
 )
 
@@ -122,7 +122,7 @@ def register_folders_tools(mcp: FastMCP) -> None:
     def create_folder(
         title: str = Field(
             description=(
-                "Folder title (API body field `folder.title`), plain text, at most 128 "
+                "Required. Folder title (API body field `folder.title`), plain text, at most 128 "
                 "characters, unique in the account."
             ),
         ),
@@ -163,7 +163,7 @@ def register_folders_tools(mcp: FastMCP) -> None:
         folder_id: int = Field(description=_FOLDER_ID_DESC),
         title: str = Field(
             description=(
-                "New folder title (API body field `folder.title`), plain text, at most 128 "
+                "Required. New folder title (API body field `folder.title`), plain text, at most 128 "
                 "characters, unique in the account."
             ),
         ),

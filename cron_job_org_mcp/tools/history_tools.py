@@ -28,7 +28,7 @@ def register_history_tools(mcp: FastMCP) -> None:
         description=(
             "Gets a cron job's recent executions (identifier, times, status, HTTP status, "
             "duration and timing stats) plus up to 3 predicted next run times as Unix "
-            "timestamps in seconds. Items here never include the response headers or body; "
+            "timestamps in seconds. Items here leave out the response headers and body; "
             "pass an item's identifier to get_job_history_item for those."
         ),
         annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
@@ -36,7 +36,7 @@ def register_history_tools(mcp: FastMCP) -> None:
     )
     def get_job_history(
         job_id: int = Field(
-            description="Job identifier (API name: jobId), a positive integer. Get it from list_jobs."
+            description="Required. Job identifier (API name: jobId), a positive integer. Get it from list_jobs."
         ),
     ) -> JobHistoryResult:
         tlog = ToolLogger(logger, "get_job_history")
@@ -71,11 +71,11 @@ def register_history_tools(mcp: FastMCP) -> None:
     )
     def get_job_history_item(
         job_id: int = Field(
-            description="Job identifier (API name: jobId), a positive integer. Get it from list_jobs."
+            description="Required. Job identifier (API name: jobId), a positive integer. Get it from list_jobs."
         ),
         identifier: str = Field(
             description=(
-                "History item identifier (API name: identifier), a plain string taken from "
+                "Required. History item identifier (API name: identifier), a plain string taken from "
                 "get_job_history's history[].identifier, e.g. 12345-22-11-4946."
             )
         ),

@@ -8,12 +8,12 @@ from starlette.responses import JSONResponse
 
 from fastmcp_credentials import CredentialMiddleware, HeaderCredentialBackend
 
-from cron_job_org_mcp.cli import parse_args
-from cron_job_org_mcp.config import BREAKING_CHANGES, SERVER_VERSION, configure_logging
-from cron_job_org_mcp.tools import register_tools
+from cron_job_mcp.cli import parse_args
+from cron_job_mcp.config import BREAKING_CHANGES, SERVER_VERSION, configure_logging
+from cron_job_mcp.tools import register_tools
 
 configure_logging()
-logger = logging.getLogger("cron-job-org-mcp")
+logger = logging.getLogger("cron-job-mcp")
 
 backend = HeaderCredentialBackend()
 mcp = FastMCP("MewCP cron-job.org MCP Server", version=SERVER_VERSION,

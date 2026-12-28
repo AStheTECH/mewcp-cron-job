@@ -1,8 +1,8 @@
 {
   "manifest_version": 1,
   "server": {
-    "name": "mewcp-cron-job-org",
-    "package": "cron_job_org_mcp",
+    "name": "mewcp-cron-job",
+    "package": "cron_job_mcp",
     "auth": "static",
     "version": "v1.0.0",
     "api_base": "https://api.cron-job.org"

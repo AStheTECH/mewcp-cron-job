@@ -5,7 +5,7 @@ A Model Context Protocol (MCP) server that exposes cron-job.org's API for managi
 
 ## Overview
 
-The mewcp-cron-job-org MCP Server provides API-key access to a user's cron-job.org account:
+The mewcp-cron-job MCP Server provides API-key access to a user's cron-job.org account:
 
 - List, create, update and delete cron jobs, including their schedule, HTTP method, basic auth, notifications, and custom headers and body
 - Read a job's recent runs with status, HTTP status, duration and timings, plus its next predicted run times
@@ -632,7 +632,7 @@ Example: 12345-22-11-4946
 
 - **Cause:** Incorrect server name in the API endpoint
 - **Solution:**
-  1. Verify endpoint format: `mewcp-cron-job-org/mcp/{tool-name}`
+  1. Verify endpoint format: `mewcp-cron-job/mcp/{tool-name}`
   2. Use correct server name from documentation
   3. Check available servers in your Curious Layer account
 

@@ -8,7 +8,7 @@ from fastmcp_credentials import get_credentials
 
 from .config import CRON_JOB_ORG_API_BASE, CONNECT_TIMEOUT, READ_TIMEOUT
 
-logger = logging.getLogger("cron-job-org-mcp.service")
+logger = logging.getLogger("cron-job-mcp.service")
 
 
 def _get_credential() -> str:

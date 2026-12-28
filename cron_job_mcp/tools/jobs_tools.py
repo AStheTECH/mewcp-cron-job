@@ -25,7 +25,7 @@ from ..schemas.jobs import (
 )
 from ._helpers import _err, _handle_request_exc, _mask_job_auth, _upstream_err
 
-logger = logging.getLogger("cron-job-org-mcp.tools.jobs")
+logger = logging.getLogger("cron-job-mcp.tools.jobs")
 
 _TIMEOUT = (CONNECT_TIMEOUT, READ_TIMEOUT)
 _MASK = "***"

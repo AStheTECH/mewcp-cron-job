@@ -18,7 +18,7 @@ from ..schemas.history import (
 )
 from ._helpers import _err, _handle_request_exc, _upstream_err
 
-logger = logging.getLogger("cron-job-org-mcp.tools.history")
+logger = logging.getLogger("cron-job-mcp.tools.history")
 
 
 def register_history_tools(mcp: FastMCP) -> None:

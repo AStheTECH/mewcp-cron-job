@@ -23,7 +23,7 @@ from ..schemas.folders import (
 )
 from ._helpers import _err, _handle_request_exc, _upstream_err
 
-logger = logging.getLogger("cron-job-org-mcp.tools.folders")
+logger = logging.getLogger("cron-job-mcp.tools.folders")
 
 _TITLE_MAX = 128
 

@@ -1,0 +1,613 @@
+{
+  "manifest_version": 1,
+  "server": {
+    "name": "mewcp-cron-job-org",
+    "package": "cron_job_org_mcp",
+    "auth": "static",
+    "version": "v1.0.0",
+    "api_base": "https://api.cron-job.org"
+  },
+  "tools": {
+    "groups": {
+      "folders": {
+        "file": "folders_tools.py",
+        "doc_source": "list_folders.md,get_folder.md,create_folder.md,update_folder.md,delete_folder.md",
+        "register_fn": "register_folders_tools",
+        "tools": {
+          "list_folders": {
+            "endpoint": "GET /folders",
+            "description": "Lists all job folders in the account with their folderId and title.",
+            "tier": "GET",
+            "params": [],
+            "response_fields": [
+              {
+                "name": "folders",
+                "type": "list[dict]"
+              },
+              {
+                "name": "folders[].folderId",
+                "type": "int"
+              },
+              {
+                "name": "folders[].title",
+                "type": "str"
+              }
+            ],
+            "schema": {
+              "data": "FolderListData",
+              "result": "FolderListResult"
+            }
+          },
+          "get_folder": {
+            "endpoint": "GET /folders/{folderId}",
+            "description": "Gets one job folder's folderId and title.",
+            "tier": "GET",
+            "params": [
+              {
+                "name": "folder_id",
+                "type": "int",
+                "required": true,
+                "description": "Folder identifier (API path param `folderId`), from list_folders."
+              }
+            ],
+            "response_fields": [
+              {
+                "name": "folderDetails",
+                "type": "dict"
+              },
+              {
+                "name": "folderDetails.folderId",
+                "type": "int"
+              },
+              {
+                "name": "folderDetails.title",
+                "type": "str"
+              }
+            ],
+            "schema": {
+              "data": "FolderData",
+              "result": "FolderResult"
+            }
+          },
+          "create_folder": {
+            "endpoint": "PUT /folders",
+            "description": "Creates a job folder with a unique title and returns the new folder's folderId.",
+            "tier": "CREATE",
+            "params": [
+              {
+                "name": "title",
+                "type": "str",
+                "required": true,
+                "description": "Folder title (API body field `folder.title`), at most 128 characters, unique in the account."
+              }
+            ],
+            "response_fields": [
+              {
+                "name": "folderId",
+                "type": "int"
+              }
+            ],
+            "schema": {
+              "data": "FolderCreateData",
+              "result": "FolderCreateResult"
+            }
+          },
+          "update_folder": {
+            "endpoint": "PATCH /folders/{folderId}",
+            "description": "Renames one job folder and returns the folder before and after the change.",
+            "tier": "UPDATE",
+            "params": [
+              {
+                "name": "folder_id",
+                "type": "int",
+                "required": true,
+                "description": "Folder identifier (API path param `folderId`), from list_folders."
+              },
+              {
+                "name": "title",
+                "type": "str",
+                "required": true,
+                "description": "New folder title (API body field `folder.title`), at most 128 characters, unique in the account."
+              }
+            ],
+            "response_fields": [],
+            "schema": {
+              "data": "FolderUpdateData",
+              "result": "FolderUpdateResult"
+            }
+          },
+          "delete_folder": {
+            "endpoint": "DELETE /folders/{folderId}",
+            "description": "Deletes one job folder; jobs in it are moved to the root folder (folderId 0), not deleted.",
+            "tier": "DELETE",
+            "params": [
+              {
+                "name": "folder_id",
+                "type": "int",
+                "required": true,
+                "description": "Folder identifier (API path param `folderId`), from list_folders."
+              }
+            ],
+            "response_fields": [],
+            "schema": {
+              "data": "FolderDeleteData",
+              "result": "FolderDeleteResult"
+            }
+          }
+        }
+      },
+      "history": {
+        "file": "history_tools.py",
+        "doc_source": "get_job_history.md, get_job_history_item.md",
+        "register_fn": "register_history_tools",
+        "tools": {
+          "get_job_history": {
+            "endpoint": "GET /jobs/{jobId}/history",
+            "description": "Gets a cron job's recent execution history and up to 3 predicted next execution times. History items here omit the response headers and body.",
+            "tier": "GET",
+            "params": [
+              {
+                "name": "job_id",
+                "type": "int",
+                "required": true,
+                "description": "Job identifier (API name: jobId, path). Get it from list_jobs."
+              }
+            ],
+            "response_fields": [
+              {
+                "name": "history",
+                "type": "HistoryItem[]"
+              },
+              {
+                "name": "predictions",
+                "type": "list[int]"
+              },
+              {
+                "name": "jobLogId",
+                "type": "int"
+              },
+              {
+                "name": "jobId",
+                "type": "int"
+              },
+              {
+                "name": "identifier",
+                "type": "str"
+              },
+              {
+                "name": "date",
+                "type": "int"
+              },
+              {
+                "name": "datePlanned",
+                "type": "int"
+              },
+              {
+                "name": "jitter",
+                "type": "int"
+              },
+              {
+                "name": "url",
+                "type": "str"
+              },
+              {
+                "name": "duration",
+                "type": "int"
+              },
+              {
+                "name": "status",
+                "type": "int"
+              },
+              {
+                "name": "statusText",
+                "type": "str"
+              },
+              {
+                "name": "httpStatus",
+                "type": "int"
+              },
+              {
+                "name": "headers",
+                "type": "str | None"
+              },
+              {
+                "name": "body",
+                "type": "str | None"
+              },
+              {
+                "name": "sslCertExpiry",
+                "type": "int"
+              },
+              {
+                "name": "stats.nameLookup",
+                "type": "int"
+              },
+              {
+                "name": "stats.connect",
+                "type": "int"
+              },
+              {
+                "name": "stats.appConnect",
+                "type": "int"
+              },
+              {
+                "name": "stats.preTransfer",
+                "type": "int"
+              },
+              {
+                "name": "stats.startTransfer",
+                "type": "int"
+              },
+              {
+                "name": "stats.total",
+                "type": "int"
+              }
+            ],
+            "schema": {
+              "data": "JobHistoryData",
+              "result": "JobHistoryResult"
+            }
+          },
+          "get_job_history_item": {
+            "endpoint": "GET /jobs/{jobId}/history/{identifier}",
+            "description": "Gets one execution of a cron job from its history, including the raw response headers and body.",
+            "tier": "GET",
+            "params": [
+              {
+                "name": "job_id",
+                "type": "int",
+                "required": true,
+                "description": "Job identifier (API name: jobId, path). Get it from list_jobs."
+              },
+              {
+                "name": "identifier",
+                "type": "str",
+                "required": true,
+                "description": "History item identifier (API name: identifier, path) from get_job_history's history[].identifier, e.g. 12345-22-11-4946."
+              }
+            ],
+            "response_fields": [
+              {
+                "name": "jobHistoryDetails",
+                "type": "HistoryItem"
+              },
+              {
+                "name": "jobLogId",
+                "type": "int"
+              },
+              {
+                "name": "jobId",
+                "type": "int"
+              },
+              {
+                "name": "identifier",
+                "type": "str"
+              },
+              {
+                "name": "date",
+                "type": "int"
+              },
+              {
+                "name": "datePlanned",
+                "type": "int"
+              },
+              {
+                "name": "jitter",
+                "type": "int"
+              },
+              {
+                "name": "url",
+                "type": "str"
+              },
+              {
+                "name": "duration",
+                "type": "int"
+              },
+              {
+                "name": "status",
+                "type": "int"
+              },
+              {
+                "name": "statusText",
+                "type": "str"
+              },
+              {
+                "name": "httpStatus",
+                "type": "int"
+              },
+              {
+                "name": "headers",
+                "type": "str | None"
+              },
+              {
+                "name": "body",
+                "type": "str | None"
+              },
+              {
+                "name": "sslCertExpiry",
+                "type": "int"
+              },
+              {
+                "name": "stats.nameLookup",
+                "type": "int"
+              },
+              {
+                "name": "stats.connect",
+                "type": "int"
+              },
+              {
+                "name": "stats.appConnect",
+                "type": "int"
+              },
+              {
+                "name": "stats.preTransfer",
+                "type": "int"
+              },
+              {
+                "name": "stats.startTransfer",
+                "type": "int"
+              },
+              {
+                "name": "stats.total",
+                "type": "int"
+              }
+            ],
+            "schema": {
+              "data": "JobHistoryItemData",
+              "result": "JobHistoryItemResult"
+            }
+          }
+        }
+      },
+      "jobs": {
+        "file": "jobs_tools.py",
+        "doc_source": "list_jobs.md, get_job.md, create_job.md, update_job.md, delete_job.md",
+        "register_fn": "register_jobs_tools",
+        "tools": {
+          "list_jobs": {
+            "endpoint": "GET /jobs",
+            "description": "Lists all cron jobs in the account and returns them with a someFailed flag that is true when some jobs could not be retrieved.",
+            "tier": "GET",
+            "params": [],
+            "response_fields": [
+              {
+                "name": "jobs",
+                "type": "list[dict]"
+              },
+              {
+                "name": "someFailed",
+                "type": "bool"
+              }
+            ],
+            "schema": {
+              "data": "JobListData",
+              "result": "JobListResult"
+            }
+          },
+          "get_job": {
+            "endpoint": "GET /jobs/{jobId}",
+            "description": "Gets one cron job's full details, including its schedule, HTTP basic auth, notification settings and custom headers and body.",
+            "tier": "GET",
+            "params": [
+              {
+                "name": "job_id",
+                "type": "int",
+                "required": true,
+                "description": "Job identifier (from list_jobs). Sent as path `jobId`."
+              }
+            ],
+            "response_fields": [
+              {
+                "name": "jobDetails",
+                "type": "dict"
+              }
+            ],
+            "schema": {
+              "data": "JobData",
+              "result": "JobResult"
+            }
+          },
+          "create_job": {
+            "endpoint": "PUT /jobs",
+            "description": "Creates a cron job that calls a URL on a schedule and returns the new job's jobId. Only url is required; omitted fields take their defaults.",
+            "tier": "CREATE",
+            "params": [
+              {
+                "name": "url",
+                "type": "str",
+                "required": true,
+                "description": "URL the job calls. Sent as `job.url`."
+              },
+              {
+                "name": "enabled",
+                "type": "bool",
+                "required": false,
+                "description": "Whether the job is enabled. Sent as `job.enabled`. Default false."
+              },
+              {
+                "name": "title",
+                "type": "str",
+                "required": false,
+                "description": "Job title. Sent as `job.title`. Default \"\"."
+              },
+              {
+                "name": "save_responses",
+                "type": "bool",
+                "required": false,
+                "description": "Save response headers and body for history details. Sent as `job.saveResponses`. Default false."
+              },
+              {
+                "name": "request_timeout",
+                "type": "int",
+                "required": false,
+                "description": "Request timeout in seconds; -1 = default timeout. Sent as `job.requestTimeout`. Default -1."
+              },
+              {
+                "name": "redirect_success",
+                "type": "bool",
+                "required": false,
+                "description": "Treat 3xx responses as success. Sent as `job.redirectSuccess`. Default false."
+              },
+              {
+                "name": "folder_id",
+                "type": "int",
+                "required": false,
+                "description": "Folder to put the job in; 0 = root folder. Sent as `job.folderId`. Default 0."
+              },
+              {
+                "name": "schedule",
+                "type": "dict",
+                "required": false,
+                "description": "JobSchedule dict, sent as `job.schedule`. Sub-keys: timezone (str, PHP time zone name e.g. 'Europe/Berlin', default 'UTC'); expiresAt (int, YYYYMMDDhhmmss in the job's time zone, 0 = never expires, default 0); hours (list[int], 0-23, [-1] = every hour, default []); mdays (list[int], 1-31, [-1] = every day of the month, default []); minutes (list[int], 0-59, [-1] = every minute, default []); months (list[int], 1-12, [-1] = every month, default []); wdays (list[int], 0 = Sunday ... 6 = Saturday, [-1] = every day of the week, default []). Default {}."
+              },
+              {
+                "name": "request_method",
+                "type": "int",
+                "required": false,
+                "description": "HTTP method (RequestMethod): 0 GET, 1 POST, 2 OPTIONS, 3 HEAD, 4 PUT, 5 DELETE, 6 TRACE, 7 CONNECT, 8 PATCH. Sent as `job.requestMethod`. Default 0 (GET)."
+              },
+              {
+                "name": "auth",
+                "type": "dict",
+                "required": false,
+                "description": "JobAuth dict (HTTP basic auth for the request), sent as `job.auth`. Sub-keys: enable (bool, default false); user (str, default \"\"); password (str, default \"\")."
+              },
+              {
+                "name": "notification",
+                "type": "dict",
+                "required": false,
+                "description": "JobNotificationSettings dict, sent as `job.notification`. Sub-keys: onFailure (bool, default false); onFailureCount (int, failures in a row before notifying, minimum 1, default 1); onSuccess (bool, notify on success after a prior failure, default false); onDisable (bool, notify when auto-disabled, default false); onSslCertExpiry (bool, default false); onSslCertExpirySeconds (int, seconds before expiry to notify, minimum 0, default 604800 = 7 days); mode (int, JobNotificationMode: 0 none, 1 all channels, 2 only selectedChannels; default 1); selectedChannels (list[int], channel IDs used when mode is 2, 0 = the account's email, default [])."
+              },
+              {
+                "name": "extended_data",
+                "type": "dict",
+                "required": false,
+                "description": "JobExtendedData dict (custom request headers and body), sent as `job.extendedData`. Sub-keys: headers (dict str -> str, default {}); body (str, default \"\")."
+              }
+            ],
+            "response_fields": [
+              {
+                "name": "jobId",
+                "type": "int"
+              }
+            ],
+            "schema": {
+              "data": "JobCreateData",
+              "result": "JobCreateResult"
+            }
+          },
+          "update_job": {
+            "endpoint": "PATCH /jobs/{jobId}",
+            "description": "Updates one cron job, changing only the fields given, and returns the job before and after the change.",
+            "tier": "UPDATE",
+            "params": [
+              {
+                "name": "job_id",
+                "type": "int",
+                "required": true,
+                "description": "Job identifier (from list_jobs). Sent as path `jobId`."
+              },
+              {
+                "name": "url",
+                "type": "str",
+                "required": false,
+                "description": "URL the job calls. Sent as `job.url`."
+              },
+              {
+                "name": "enabled",
+                "type": "bool",
+                "required": false,
+                "description": "Whether the job is enabled. Sent as `job.enabled`."
+              },
+              {
+                "name": "title",
+                "type": "str",
+                "required": false,
+                "description": "Job title. Sent as `job.title`."
+              },
+              {
+                "name": "save_responses",
+                "type": "bool",
+                "required": false,
+                "description": "Save response headers and body for history details. Sent as `job.saveResponses`."
+              },
+              {
+                "name": "request_timeout",
+                "type": "int",
+                "required": false,
+                "description": "Request timeout in seconds; -1 = default timeout. Sent as `job.requestTimeout`."
+              },
+              {
+                "name": "redirect_success",
+                "type": "bool",
+                "required": false,
+                "description": "Treat 3xx responses as success. Sent as `job.redirectSuccess`."
+              },
+              {
+                "name": "folder_id",
+                "type": "int",
+                "required": false,
+                "description": "Folder to put the job in; 0 = root folder. Sent as `job.folderId`."
+              },
+              {
+                "name": "schedule",
+                "type": "dict",
+                "required": false,
+                "description": "JobSchedule dict, sent as `job.schedule`. Sub-keys: timezone (str, PHP time zone name e.g. 'Europe/Berlin', default 'UTC'); expiresAt (int, YYYYMMDDhhmmss in the job's time zone, 0 = never expires, default 0); hours (list[int], 0-23, [-1] = every hour, default []); mdays (list[int], 1-31, [-1] = every day of the month, default []); minutes (list[int], 0-59, [-1] = every minute, default []); months (list[int], 1-12, [-1] = every month, default []); wdays (list[int], 0 = Sunday ... 6 = Saturday, [-1] = every day of the week, default [])."
+              },
+              {
+                "name": "request_method",
+                "type": "int",
+                "required": false,
+                "description": "HTTP method (RequestMethod): 0 GET, 1 POST, 2 OPTIONS, 3 HEAD, 4 PUT, 5 DELETE, 6 TRACE, 7 CONNECT, 8 PATCH. Sent as `job.requestMethod`."
+              },
+              {
+                "name": "auth",
+                "type": "dict",
+                "required": false,
+                "description": "JobAuth dict (HTTP basic auth for the request), sent as `job.auth`. Sub-keys: enable (bool, default false); user (str, default \"\"); password (str, default \"\")."
+              },
+              {
+                "name": "notification",
+                "type": "dict",
+                "required": false,
+                "description": "JobNotificationSettings dict, sent as `job.notification`. Sub-keys: onFailure (bool, default false); onFailureCount (int, failures in a row before notifying, minimum 1, default 1); onSuccess (bool, notify on success after a prior failure, default false); onDisable (bool, notify when auto-disabled, default false); onSslCertExpiry (bool, default false); onSslCertExpirySeconds (int, seconds before expiry to notify, minimum 0, default 604800 = 7 days); mode (int, JobNotificationMode: 0 none, 1 all channels, 2 only selectedChannels; default 1); selectedChannels (list[int], channel IDs used when mode is 2, 0 = the account's email, default [])."
+              },
+              {
+                "name": "extended_data",
+                "type": "dict",
+                "required": false,
+                "description": "JobExtendedData dict (custom request headers and body), sent as `job.extendedData`. Sub-keys: headers (dict str -> str, default {}); body (str, default \"\")."
+              }
+            ],
+            "response_fields": [],
+            "schema": {
+              "data": "JobUpdateData",
+              "result": "JobUpdateResult"
+            }
+          },
+          "delete_job": {
+            "endpoint": "DELETE /jobs/{jobId}",
+            "description": "Deletes one cron job permanently and returns an empty object.",
+            "tier": "DELETE",
+            "params": [
+              {
+                "name": "job_id",
+                "type": "int",
+                "required": true,
+                "description": "Job identifier (from list_jobs). Sent as path `jobId`."
+              }
+            ],
+            "response_fields": [],
+            "schema": {
+              "data": "JobDeleteData",
+              "result": "JobDeleteResult"
+            }
+          }
+        }
+      }
+    }
+  },
+  "resources": {},
+  "prompts": {}
+}

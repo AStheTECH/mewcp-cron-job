@@ -141,7 +141,7 @@ def register_jobs_tools(mcp: FastMCP) -> None:
             "be retrieved and the list may be incomplete; items omit basic auth, notification "
             "settings and custom headers/body (use get_job for those)."
         ),
-        annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True),
+        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True),
     )
     def list_jobs() -> JobListResult:
         tlog = ToolLogger(logger, "list_jobs")
@@ -162,7 +162,7 @@ def register_jobs_tools(mcp: FastMCP) -> None:
             "method and timeout, last and next execution, HTTP basic auth (a non-empty password "
             "is masked as \"***\"), notification settings and custom request headers and body."
         ),
-        annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True),
+        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True),
     )
     def get_job(
         job_id: int = Field(description=_JOB_ID_DESC),

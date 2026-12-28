@@ -190,21 +190,29 @@ def register_folders_tools(mcp: FastMCP) -> None:
             )
             if not 200 <= status < 300:
                 return _upstream_err(FolderUpdateResult, tlog, status, data, retry_after)
+        except Exception as exc:
+            return _handle_request_exc(FolderUpdateResult, tlog, exc)
 
+        # The rename is already applied, so a failure reading it back must not read as a
+        # failed update.
+        read_back_msg = (f"Folder {folder_id} was renamed, but reading it back failed; "
+                         "call get_folder to see its current state.")
+        try:
             data, status, retry_after = service.api_request(
                 "GET", endpoint,
                 timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
             )
             if not 200 <= status < 300:
-                return _upstream_err(FolderUpdateResult, tlog, status, data, retry_after)
+                return _err(FolderUpdateResult, tlog, "UPSTREAM_ERROR",
+                            f"{read_back_msg} (HTTP {status})", status, retry_after=retry_after)
             after = FolderData(**data).folderDetails
 
             result = FolderUpdateResult(success=True, statusCode=status,
                                         data=FolderUpdateData(before=before, after=after))
             tlog.success()
             return result
-        except Exception as exc:
-            return _handle_request_exc(FolderUpdateResult, tlog, exc)
+        except Exception:
+            return _err(FolderUpdateResult, tlog, "UPSTREAM_ERROR", read_back_msg, 502)
 
     @mcp.tool(
         name="delete_folder",
